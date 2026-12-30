@@ -1,45 +1,85 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel de Senhas - S</title>
-    <link rel="shortcut icon" type="image/png" href="midias/senhas-s.png"/>
+    <link rel="shortcut icon" type="image/png" href="midias/senhas-s.png">
     <link rel="stylesheet" href="aparencia.css">
   </head>
   <body>
-    <header>
-      <!--a href="https://Edvan-Pinheiro.com/senhas-s" target="_blank" rel="nofollow"--><img src="midias/senhas-s.png" alt="Painel de Senhas - S" class="Edvan-PinheiroLogo"><!--/a-->
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <img src="midias/senhas-s.png" alt="Logotipo Painel de Senhas - S" class="Edvan-PinheiroLogo">
+        <div class="brand-meta">
+          <strong class="brand-title">Senhas - S</strong>
+          <span class="brand-sub">Painel de Chamada em Alto Contraste</span>
+        </div>
       </div>
-      <div class="hud">
-        <div id="horas">•♥•</div>
+      <div class="hud" aria-live="off">
+        <div id="horas">00:00:00</div>
         <div id="data-atual">00/00/0000</div>
       </div>
     </header>
-    <main>
-      <div class="panel">
+
+    <main class="stage">
+      <section class="panel main-panel" id="main-panel" aria-live="assertive">
+        <span class="ticket-badge" id="ticket-badge">AGUARDANDO CHAMADA</span>
         <h2>Senha</h2>
-        <p>Senha Atual:</p>
-        <h1 id="current-number">•♥•</h1>
-        <d id="horario-senha">•</d>
-      </div>
+        <p class="subtitle">Senha Atual (<span id="guiche-atual">Guiche 01</span>):</p>
+        <h1 id="current-number">---</h1>
+        <p class="horario-chamada" id="horario-senha">Pressione uma tecla ou use os botoes abaixo</p>
+      </section>
+
+      <nav class="controls-bar" aria-label="Controles de chamada de senhas">
+        <button type="button" class="ctrl-btn ctrl-btn--primary" id="btn-normal" title="Atalho: Seta para Cima">
+          Comum (&#8593;)
+        </button>
+        <button type="button" class="ctrl-btn ctrl-btn--pref" id="btn-preferencial" title="Atalho: Seta para Direita">
+          Preferencial (&#8594;)
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-voltar" title="Atalho: Seta para Baixo">
+          Voltar (&#8595;)
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-repetir" title="Atalho: Barra de Espaco">
+          Repetir
+        </button>
+        <label class="guiche-label" for="select-guiche">
+          Guiche:
+          <select id="select-guiche" aria-label="Selecionar guiche de atendimento">
+            <option value="01">01</option>
+            <option value="02">02</option>
+            <option value="03">03</option>
+            <option value="04">04</option>
+          </select>
+        </label>
+        <button type="button" class="ctrl-btn" id="btn-som" aria-pressed="true">
+          Som: Ativo
+        </button>
+        <button type="button" class="ctrl-btn ctrl-btn--danger" id="btn-zerar">
+          Zerar
+        </button>
+      </nav>
     </main>
-    <footer>
-      <div class="panel">
-        <span id="ultimaSenhaTexto">ÚLTIMA CHAMADA #1</span><br>
-        <span>Senha</span>
-        <span class="ultimaSenhaNumero" id="ultimaSenhaNumero">0000</span>
+
+    <footer class="history-grid" aria-label="Ultimas senhas chamadas">
+      <div class="panel history-card">
+        <span class="ultima-senha-titulo">ULTIMA CHAMADA #1</span>
+        <span class="history-sub">Senha</span>
+        <span class="ultimaSenhaNumero" id="ultimaSenhaNumero">---</span>
       </div>
-      <div class="panel">
-        <span id="ultimaSenhaTexto">ÚLTIMA CHAMADA #2</span><br>
-        <span>Senha</span>
-        <span class="ultimaSenhaNumero" id="ultimaSenhaNumero2">0000</span>
+      <div class="panel history-card">
+        <span class="ultima-senha-titulo">ULTIMA CHAMADA #2</span>
+        <span class="history-sub">Senha</span>
+        <span class="ultimaSenhaNumero" id="ultimaSenhaNumero2">---</span>
       </div>
-      <div class="panel">
-        <span id="ultimaSenhaTexto">ÚLTIMA CHAMADA #3</span><br>
-        <span>Senha</span>
-        <span class="ultimaSenhaNumero" id="ultimaSenhaNumero3">0000</span>
+      <div class="panel history-card">
+        <span class="ultima-senha-titulo">ULTIMA CHAMADA #3</span>
+        <span class="history-sub">Senha</span>
+        <span class="ultimaSenhaNumero" id="ultimaSenhaNumero3">---</span>
       </div>
-      <script src="script.js"></script>
     </footer>
+
+    <script src="script.js"></script>
   </body>
 </html>

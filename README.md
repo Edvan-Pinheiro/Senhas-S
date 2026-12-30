@@ -1,32 +1,39 @@
 # Senhas-S
 
+![Banner oficial do Senhas-S](./docs/assets/banner_hero_1600x900.png)
+
 <p align="left">
-  <img src="https://img.shields.io/badge/Linguagem-JavaScript-0088FF?style=flat-square" alt="Linguagem JavaScript" />
-  <img src="https://img.shields.io/badge/Licenca-MIT-0D1117?style=flat-square" alt="Licenca MIT" />
-  <img src="https://img.shields.io/badge/Release-v1.0.0-0088FF?style=flat-square" alt="Release v1.0.0" />
-  <a href="https://edvan.org/projetos/projeto/senhas-s/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Demo-Online-0D1117?style=flat-square" alt="Demonstracao ao Vivo" /></a>
+  <img src="https://img.shields.io/badge/Painel_Web-Alto_Contraste-267CC2?style=flat-square" alt="Painel Web Alto Contraste" />
+  <img src="https://img.shields.io/badge/Filas-Comum_e_Preferencial-C2410C?style=flat-square" alt="Filas Comum e Preferencial" />
+  <img src="https://img.shields.io/badge/Audio-Campainha_WAV_Local-0B4D8F?style=flat-square" alt="Campainha WAV Local" />
+  <img src="https://img.shields.io/badge/Licenca-MIT-0F172A?style=flat-square" alt="Licenca MIT" />
 </p>
 
-Sistema web de gerenciamento de filas com painel de alto contraste para monitores e TVs, desenvolvido a partir de demanda real de atendimento presencial, com atalhos de teclado e historico de chamadas.
+Painel Eletronico de Chamada de Senhas de Atendimento em alto contraste para TVs, monitores de salao, balcoes, clinicas e cartorios, com separacao visual entre fila Comum e Preferencial, selecao de guiche, campainha sonora e historico das ultimas chamadas.
+
+- **Pagina do projeto:** [edvan.org/projetos/senhas-s](https://edvan.org/projetos/senhas-s/)
+- **Painel original hospedado:** [edvan.org/projetos/projeto/senhas-s](https://edvan.org/projetos/projeto/senhas-s/)
 
 ---
 
-## Funcionalidades
+## O que o Projeto Entrega
 
-- Operacao agil pelo teclado: `ArrowUp` (senha comum), `ArrowDown` (voltar) e `ArrowRight` (preferencial).
-- Painel de alto contraste otimizado para leitura a distancia em teloes e televisores.
-- Registro automatico de horario e exibicao das ultimas senhas chamadas na tela.
-- Execucao leve e independente em navegador comum ou embarcado no Web-N-OS.
+- **Chamada Comum e Preferencial com identidade distinta:** senhas normais (`001`, `002`...) exibidas em gradiente azul (`#6CB5FF` para `#1A8CFF`) e senhas preferenciais (`P001`, `P002`...) destacadas em laranja-ambar (`#FB923C` para `#C2410C`) com selo proprio no topo do cartao.
+- **Operacao dupla (teclado e toque/mouse):** atalhos diretos no teclado (`Seta para Cima` chama Comum, `Seta para Direita` chama Preferencial, `Seta para Baixo` desfaz a ultima chamada e `Espaco` repete a chamada atual) alem da barra clicavel responsiva com seletor de **Guiche (`01` a `04`)**, controle de mudo e botao **Zerar**.
+- **Pilha real de desfazer e historico:** registra e exibe os ultimos 3 tickets chamados (`ULTIMA CHAMADA #1`, `#2` e `#3`), desfazendo chamadas normais ou preferenciais com restauracao fiel de horario e historico.
+- **Campainha sonora e relogio digital:** executa `midias/ss.wav` a cada chamada (com sintetizacao em dois tons via Web Audio API como fallback automatico), exibe hora `HH:MM:SS` e data `DD/MM/YYYY` com digito zero e salva a fila localmente no navegador via `localStorage`.
 
 ---
 
-## Tecnologias
+## Capturas Reais
 
-| Tecnologia | Papel no Projeto |
-| :--- | :--- |
-| **HTML5** | Estrutura do painel de chamada e historico |
-| **CSS3** | Tipografia ampliada e alto contraste (`aparencia.css`) |
-| **JavaScript** | Controle de fila, atalhos de teclado e relogio (`script.js`) |
+| Tela Inicial (Desktop 1440x900) | Chamada Normal em Andamento |
+| :---: | :---: |
+| ![Tela inicial Senhas-S](./docs/prints/01_tela_inicial.png) | ![Chamada Normal 003 no Senhas-S](./docs/prints/02_senha_gerada.png) |
+
+| Atendimento Preferencial e Controles | Layout Mobile (390x844) |
+| :---: | :---: |
+| ![Atendimento Preferencial P001 no Guiche 02](./docs/prints/03_opcoes_ou_recursos.png) | ![Visualizacao mobile do Senhas-S](./docs/prints/04_mobile.png) |
 
 ---
 
@@ -34,8 +41,20 @@ Sistema web de gerenciamento de filas com painel de alto contraste para monitore
 
 ```text
 Senhas-S/
+├── docs/
+│   ├── assets/
+│   │   ├── banner_hero_1600x900.png
+│   │   ├── icone_512.png
+│   │   ├── promo_1x1.png
+│   │   └── promo_9x16.png
+│   └── prints/
+│       ├── 01_tela_inicial.png
+│       ├── 02_senha_gerada.png
+│       ├── 03_opcoes_ou_recursos.png
+│       └── 04_mobile.png
 ├── midias/
-│   └── senhas-s.png
+│   ├── senhas-s.png
+│   └── ss.wav
 ├── aparencia.css
 ├── index.html
 ├── LICENSE
@@ -45,30 +64,26 @@ Senhas-S/
 
 ---
 
-## Como Executar Localmente
+## Tecnologias
 
-1. Clone o repositorio ou baixe o pacote ZIP da Release `v1.0.0`:
+| Tecnologia | Papel no Projeto |
+| :--- | :--- |
+| **HTML5** | Estrutura semantica do telao, regioes acessiveis e barra de controles |
+| **CSS3** | Fundo azul pulsante, tipografia `clamp()` escalavel e layout responsivo para TV e celular |
+| **JavaScript** | Pilha de chamadas e desfazer, relogio tabular, `localStorage` e fallback Web Audio |
+| **Midias Locais** | Icone `midias/senhas-s.png` e campainha `midias/ss.wav` |
+
+---
+
+## Como Executar Localmente
 
 ```bash
 git clone https://github.com/Edvan-Pinheiro/Senhas-S.git
 cd Senhas-S
-```
-
-2. Abra o arquivo `index.html` diretamente no navegador ou inicie um servidor HTTP local:
-
-```bash
 python3 -m http.server 8000
 ```
 
-3. Acesse `http://localhost:8000` no navegador.
-
----
-
-## Demonstracao ao Vivo
-
-- **Aplicacao / Demo:** [https://edvan.org/projetos/projeto/senhas-s/](https://edvan.org/projetos/projeto/senhas-s/)
-- **Pagina do Projeto:** [https://edvan.org/projetos/senhas-s/](https://edvan.org/projetos/senhas-s/)
-- **Portfolio Oficial:** [edvan.org](https://edvan.org)
+Acesse `http://localhost:8000` em qualquer navegador moderno ou exiba em tela cheia (`F11`) no monitor do balcao.
 
 ---
 
@@ -78,4 +93,4 @@ Distribuido sob a licenca **MIT**. Consulte o arquivo [LICENSE](./LICENSE) para 
 
 ---
 
-Desenvolvido por **[Edvan Pinheiro](https://edvan.org)** · [oi.edvan.org](https://oi.edvan.org) · [contato@edvan.org](mailto:contato@edvan.org)
+Desenvolvido por **[Edvan Pinheiro](https://edvan.org)** | [oi.edvan.org](https://oi.edvan.org) | [contato@edvan.org](mailto:contato@edvan.org)
